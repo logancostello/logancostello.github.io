@@ -1,0 +1,38 @@
+{%- comment -%}
+  Card for one project. The title goes to the project's write-up page when
+  the project has body text, otherwise straight to its first link.
+  Params: project (required)
+{%- endcomment -%}
+{% assign p = include.project %}
+{% assign writeup = p.content | strip_html | strip %}
+{% if writeup != '' %}
+  {% assign href = p.url | relative_url %}
+  {% assign external = false %}
+{% else %}
+  {% assign href = p.links.first.url | default: p.url | relative_url %}
+  {% assign external = p.links.first.url %}
+{% endif %}
+<article class="post-card project-card">
+  <div class="post-card-body">
+    <h2 class="post-card-title">
+      <a href="{{ href }}"{% if external %} target="_blank" rel="noopener"{% endif %}>{{ p.title }}</a>
+    </h2>
+    {% if p.description %}<p class="post-card-excerpt">{{ p.description }}</p>{% endif %}
+    <div class="post-meta">
+      {% include project-links.html project=p %}
+      {% if writeup != '' %}
+        {% if p.links.size > 0 %}<span class="post-meta-sep" aria-hidden="true">·</span>{% endif %}
+        <a class="project-readmore" href="{{ p.url | relative_url }}">Read the write-up</a>
+      {% endif %}
+      {% if p.tags.size > 0 %}
+        <span class="post-meta-sep" aria-hidden="true">·</span>
+        {% include tag-list.html tags=p.tags limit=3 %}
+      {% endif %}
+    </div>
+  </div>
+  {% if p.image %}
+    <a class="post-card-thumb" href="{{ href }}" tabindex="-1" aria-hidden="true"{% if external %} target="_blank" rel="noopener"{% endif %}>
+      <img src="{{ p.image | relative_url }}" alt="" loading="lazy">
+    </a>
+  {% endif %}
+</article>

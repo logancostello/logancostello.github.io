@@ -1,0 +1,9 @@
+{% assign max = include.limit | default: 99 %}
+{% if include.tags.size > 0 %}
+<ul class="tags">
+  {% for tag in include.tags limit: max %}
+    {% assign color = site.data.tags[tag] | default: site.data.tags.default %}
+    <li class="tag" style="--tag-color: {{ color }}">{{ tag }}</li>
+  {% endfor %}
+</ul>
+{% endif %}

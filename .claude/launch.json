@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "jekyll", "runtimeExecutable": "bundle", "runtimeArgs": ["exec", "jekyll", "serve", "--port", "4001", "--destination", "/private/tmp/claude-501/-Users-logancostello-Coding-Projects---main-personal-website/5220ab41-6bd1-4ccb-8c6d-ffccf8f182c8/scratchpad/site-preview"], "port": 4001 }
+  ]
+}

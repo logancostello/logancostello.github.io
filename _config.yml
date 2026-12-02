@@ -1,0 +1,20 @@
+url: "https://logancostello.github.io" # the base hostname & protocol for your site
+baseurl: "" # the subpath of your site, e.g. /blog
+title: "Pedalboard" # the name of your site
+author: "Logan Costello"
+# footer social links
+github_url: "https://github.com/logancostello"
+linkedin_url: "https://www.linkedin.com/in/logancostello" 
+
+# projects: one file per project in _projects/. A project with body text
+# below its front matter gets its own write-up page at /projects/<file-name>/.
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      type: projects
+    values:
+      layout: project

@@ -1,0 +1,16 @@
+<article class="post-card">
+  <div class="post-card-body">
+    <h2 class="post-card-title">
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    </h2>
+    <p class="post-card-excerpt">
+      {{ post.description | default: post.excerpt | strip_html | strip_newlines | truncatewords: 30 }}
+    </p>
+    {% include post-meta.html post=post limit=3 %}
+  </div>
+  {% if post.image %}
+    <a class="post-card-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ post.image | relative_url }}" alt="" loading="lazy">
+    </a>
+  {% endif %}
+</article>

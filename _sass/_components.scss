@@ -1,0 +1,199 @@
+// ---- single post ----
+.post-header {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-title);
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+
+  .post-title { margin: 0 0 0.5rem; }
+}
+
+.post-header-body {
+  flex: 1;
+  min-width: 0;
+}
+
+// image beside the title, like the card thumbnails but a little larger
+.post-header-thumb {
+  flex: 0 0 auto;
+  display: block;
+  width: 10rem;
+  height: 10rem;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 36rem) {
+  .post-header { gap: 1rem; }
+  .post-header-thumb { width: 6rem; height: 6rem; }
+}
+
+.post-subtitle {
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+// ---- meta row (date · reading time · tags), shared by cards and posts ----
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+
+  .tags { gap: 0.35rem; }
+}
+
+.post-meta-sep { opacity: 0.6; }
+
+.post-meta--lg { font-size: 0.9rem; }
+
+// ---- post cards (blog listing / home) ----
+.post-card {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--border);
+
+  // no divider above the first card or below the last
+  &:first-child { padding-top: 0; border-top: 0; }
+  &:last-child { padding-bottom: 0; }
+}
+
+.post-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-card-title {
+  margin: 0 0 0.4rem;
+
+  a {
+    color: var(--fg);
+    text-decoration: none;
+
+    &:hover { color: var(--accent); }
+  }
+}
+
+.post-card-excerpt {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.post-card-thumb {
+  flex: 0 0 auto;
+
+  img {
+    display: block;
+    width: 8rem;
+    height: 8rem;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+}
+
+@media (max-width: 36rem) {
+  .post-card { gap: 1rem; }
+  .post-card-title { font-size: 1.2rem; }
+  .post-card-thumb img { width: 5rem; height: 5rem; }
+}
+
+// ---- tags ----
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tag {
+  --tag-color: var(--muted);
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  // blends toward the text color so it stays readable in light and dark mode
+  color: color-mix(in srgb, var(--tag-color) 70%, var(--fg));
+  background: color-mix(in srgb, var(--tag-color) 14%, transparent);
+}
+
+// ---- post page ----
+.post-hero {
+  margin: 0 0 2.5rem;
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 26rem;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+}
+// ---- projects ----
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--muted);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover { color: var(--accent); }
+  }
+
+  svg { flex: none; }
+}
+
+.project-readmore {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
+}
+
+// ---- "see all" link under a home-page section ----
+.see-all {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+  }
+}

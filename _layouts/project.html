@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-header">
+  <div class="post-header-body">
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.description %}<p class="post-subtitle">{{ page.description }}</p>{% endif %}
+    <div class="post-meta post-meta--lg">
+      {% include project-links.html project=page %}
+      {% if page.tags.size > 0 %}
+        {% if page.links.size > 0 %}<span class="post-meta-sep" aria-hidden="true">·</span>{% endif %}
+        {% include tag-list.html tags=page.tags %}
+      {% endif %}
+    </div>
+  </div>
+  {% if page.image %}
+    <img class="post-header-thumb" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}">
+  {% endif %}
+  </header>
+
+  {{ content }}
+</article>

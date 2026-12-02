@@ -1,0 +1,30 @@
+<header class="site-header">
+  <a class="site-title" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
+    <svg class="site-title-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="6" y="1.5" width="20" height="29" rx="3" class="m-body"/>
+      <g class="m-ink">
+        <circle cx="10.5" cy="7" r="2.3"/>
+        <circle cx="16" cy="7" r="2.3"/>
+        <circle cx="21.5" cy="7" r="2.3"/>
+      </g>
+      <g class="m-label">
+        <rect x="9.95" y="4.9" width="1.1" height="2.4" rx="0.55" transform="rotate(-45 10.5 7)"/>
+        <rect x="15.45" y="4.9" width="1.1" height="2.4" rx="0.55"/>
+        <rect x="20.95" y="4.9" width="1.1" height="2.4" rx="0.55" transform="rotate(60 21.5 7)"/>
+      </g>
+      <path d="M6 14 H26 V27.5 A3 3 0 0 1 23 30.5 H9 A3 3 0 0 1 6 27.5 Z" class="m-ink"/>
+      <circle cx="16" cy="11.25" r="0.95" class="m-label"/>
+      <circle cx="16" cy="22" r="3.6" class="m-label"/>
+      <circle cx="16" cy="22" r="1.9" class="m-body"/>
+    </svg>
+    <span class="site-title-text">{{ site.title }}</span>
+  </a>
+  <nav class="site-nav">
+    {% assign section = page.url | split: '/' | slice: 1 | first %}
+    <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+    <a href="{{ '/blog/' | relative_url }}"{% if section == 'blog' or page.layout == 'post' %} aria-current="page"{% endif %}>Blog</a>
+    <a href="{{ '/projects/' | relative_url }}"{% if section == 'projects' or page.layout == 'project' %} aria-current="page"{% endif %}>Projects</a>
+    <!-- <a href="{{ '/about/' | relative_url }}"{% if section == 'about' %} aria-current="page"{% endif %}>About</a> -->
+    {% if site.github_url %}<a href="{{ site.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+    {% if site.linkedin_url %}<a href="{{ site.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}  </nav>
+</header>

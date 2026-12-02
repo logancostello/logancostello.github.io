@@ -1,0 +1,15 @@
+{%- comment -%}
+  Horizontal meta row: date · reading time · tags.
+  Params: post (required), limit (max tags, optional), class (extra class, optional)
+{%- endcomment -%}
+{% assign words = include.post.content | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: 200 | at_least: 1 %}
+<div class="post-meta {{ include.class }}">
+  <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%b %-d, %Y" }}</time>
+  <span class="post-meta-sep" aria-hidden="true">·</span>
+  <span>{{ minutes }} min read</span>
+  {% if include.post.tags.size > 0 %}
+  <span class="post-meta-sep" aria-hidden="true">·</span>
+  {% include tag-list.html tags=include.post.tags limit=include.limit %}
+  {% endif %}
+</div>

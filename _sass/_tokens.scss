@@ -1,0 +1,33 @@
+:root {
+  --bg: #fbfaf8;
+  --fg: #231f1d;
+  --muted: #7a726c;
+  --accent: #b13418;
+  --border: #e6e1db;
+  --code-bg: #f3efea;
+  --selection: rgba(181, 83, 60, 0.18);
+
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --measure: 42rem;
+  --space-top: 2.5rem;      // gap between nav and page content
+  --space-section: 3rem;    // gap between major blocks
+  --space-title: 2rem;      // gap below a page/post title
+  --radius: 6px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161412;
+    --fg: #e8e2dc;
+    --muted: #9a918a;
+    --accent: #d9826a;
+    --border: #2b2724;
+    --code-bg: #1f1c1a;
+    --selection: rgba(217, 130, 106, 0.25);
+    color-scheme: dark;
+  }
+}

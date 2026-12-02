@@ -1,0 +1,7 @@
+url: "" # the base hostname & protocol for your site, e.g. http://example.com
+baseurl: "" # the subpath of your site, e.g. /blog
+title: "Demo Tape" # the name of your site
+author: "Logan Costello"
+# footer social links
+github_url: "https://github.com/logancostello"
+linkedin_url: "https://www.linkedin.com/in/logancostello" 

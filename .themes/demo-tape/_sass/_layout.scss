@@ -1,0 +1,113 @@
+.wrap {
+  max-width: var(--measure);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+
+  main {
+    flex: 1;
+    padding: var(--space-top) 0 var(--space-section);
+
+    // every page starts at the same distance below the nav,
+    // whatever its first element is (heading, card list, paragraph)
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+
+    // page titles (markdown pages and post headers) sit the same distance above content
+    > h1:first-child { margin-bottom: var(--space-title); }
+  }
+}
+
+// ---- header / nav ----
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2.5rem 0 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--fg);
+  text-decoration: none;
+
+  &:hover { text-decoration: none; }
+}
+
+// cassette mark: fixed tape colors so it matches the favicon in both themes
+.site-title-mark {
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  transition: transform 0.25s ease;
+
+  .m-body  { fill: var(--accent); }
+  .m-label { fill: #fbfaf8; }
+  .m-ink   { fill: #231f1d; }
+}
+
+.site-title:hover .site-title-mark { transform: rotate(-6deg); }
+
+.site-title-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  // tighten optical baseline against the icon
+  padding-top: 0.08em;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.95rem;
+
+  a {
+    color: var(--muted);
+    text-decoration: none;
+
+    &:hover,
+    &[aria-current="page"] { color: var(--accent); }
+  }
+}
+
+// ---- footer ----
+.site-footer {
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+
+  a { color: inherit; }
+}
+
+.social-links {
+  display: flex;
+  gap: 1.25rem;
+
+  a {
+    display: inline-flex;
+    color: var(--muted);
+    transition: color 0.15s;
+
+    &:hover { color: var(--accent); }
+  }
+
+  svg { display: block; }
+}
