@@ -1,4 +1,12 @@
-default: "#7a726c"
-thoughts: "#b5533c"
-music:
-recsys:
+# Tag colors. Each tag's pill uses its color as a light tint behind text
+# that's blended toward the page text color, so mid-tone colors work best
+# in both light and dark mode. Tags not listed here use `default`.
+#
+# Spare colors for new tags, picked to sit well with the rust accent:
+#   olive "#6f7f2e"   slate blue "#4f6a9a"   clay "#a0603a"   pine "#3d7a56"
+
+default: "#7a726c"   # warm gray
+thoughts: "#b5533c"  # rust
+music: "#9a4f7a"     # berry
+recsys: "#2f7f7a"    # teal
+ai: "#b07d1e"        # ochre
