@@ -3,10 +3,12 @@
 # in both light and dark mode. Tags not listed here use `default`.
 #
 # Spare colors for new tags, picked to sit well with the rust accent:
-#   olive "#6f7f2e"   slate blue "#4f6a9a"   clay "#a0603a"   pine "#3d7a56"
+#   slate blue "#4f6a9a"   clay "#a0603a"   pine "#3d7a56"
 
 default: "#7a726c"   # warm gray
 thoughts: "#b5533c"  # rust
 music: "#9a4f7a"     # berry
 recsys: "#2f7f7a"    # teal
 ai: "#b07d1e"        # ochre
+programming: "#6f7f2e"
+algorithms: "#4f6a9a"

@@ -5,7 +5,7 @@ featured: false
 order: 3
 links:
   - url: https://github.com/logancostello/Connect4-Solver
-tags: []
+tags: [algorithms]
 image: /assets/images/connect4.jpeg
 ---
 ## Overview

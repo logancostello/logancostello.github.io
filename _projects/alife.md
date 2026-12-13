@@ -5,7 +5,7 @@ featured: false
 order: 4
 links:
   - url: https://github.com/logancostello/EvolutionSimulation
-tags: []
+tags: [algorithms]
 image: /assets/images/alife.png
 ---
 
